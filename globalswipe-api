@@ -1,0 +1,6 @@
+cd C:\Users\Fkkin\Globalswipe-api
+
+git remote add origin https://github.com/fkking83-star/globalswipe-api.git
+git branch -M main
+git push -u origin main --tags
+https://github.com/fkking83-star/globalswipe-api
