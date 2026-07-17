@@ -1,0 +1,4 @@
+.env
+backup_*.sql
+node_modules/
+dist/
