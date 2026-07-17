@@ -3,4 +3,26 @@ cd C:\Users\Fkkin\Globalswipe-api
 git remote add origin https://github.com/fkking83-star/globalswipe-api.git
 git branch -M main
 git push -u origin main --tags
-https://github.com/fkking83-star/globalswipe-api
+
+cd C:\Users\Fkkin\Globalswipe-api
+
+# Tilføj alle filer
+git add .
+
+# Commit
+git commit -m "GlobalSwipe API v1.0.0 – REST API for v3.1.0
+
+- POST /api/price – Price calculator
+- POST /api/orders – Create order (PENDING)
+- POST /api/orders/:id/book – Book order (SETTLED)
+- GET /api/orders/:id/balance-delta – Balance verification
+- GET /api/orders/:id – Order details
+- GET /health – Health check with DB ping
+- GET /metrics – Prometheus metrics
+- UUID validation, rate limiting, error mapping"
+
+# Tag release
+git tag -a v1.0.0 -m "Release v1.0.0 – REST API for GlobalSwipe v3.1"
+
+# Push til GitHub (opret branch main)
+git push -u origin main --tags
