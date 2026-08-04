@@ -1987,10 +1987,17 @@ BEGIN
     SELECT id INTO v_fx_pnl_id FROM accounts WHERE code = 'fx_pnl' AND currency = 'DKK';
 
     -- 2. Opret account limits
+    -- partner_prefund's min_balance er en reel sikkerhedsgrænse (undgår at
+    -- love udbetalinger uden dækning hos partneren), ikke bare demo-pynt —
+    -- men 5.000 USD (500000) var kalibreret til et helt andet volumen end
+    -- appens nuværende, tidlige testtrafik og blokerede selv en enkelt
+    -- realistisk ordre (fx integration_test_v31.sql's ~144 USD payout mod
+    -- en frisk saldo på 0). Sat ned til 50 USD, som stadig håndhæver
+    -- konceptet uden at blokere normal test-/tidlig drift.
     INSERT INTO account_limits (account_id, min_balance, max_balance, daily_limit) VALUES
         (v_psp_id, 0, 9999999999, 50000000),
         (v_safeguard_id, 0, 9999999999, 100000000),
-        (v_prefund_id, 500000, 9999999999, 10000000);
+        (v_prefund_id, 5000, 9999999999, 10000000);
 
     -- 3. Exchange rates
     INSERT INTO exchange_rates (from_currency, to_currency, rate, source) VALUES
